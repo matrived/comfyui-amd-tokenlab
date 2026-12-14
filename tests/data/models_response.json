@@ -1,0 +1,256 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Clef",
+      "name": "Clef",
+      "description": "test fixture",
+      "context_length": 0,
+      "supported_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "decision"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "d3",
+      "name": "d3",
+      "description": "test fixture",
+      "context_length": 0,
+      "supported_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "decision"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "d3-flash",
+      "name": "d3-flash",
+      "description": "test fixture",
+      "context_length": 0,
+      "supported_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "decision"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "DeepSeek-V4.1-Flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "description": "test fixture",
+      "context_length": 1048576,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "DeepSeek-V4-Flash",
+      "name": "DeepSeek-V4-Flash",
+      "description": "test fixture",
+      "context_length": 1048576,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "Gemma-4-31B-IT",
+      "name": "Gemma 4 31B",
+      "description": "test fixture",
+      "context_length": 262144,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "MiniCPM5-2B",
+      "name": "MiniCPM5-2B",
+      "description": "test fixture",
+      "context_length": 131072,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "MiniCPM-V-4.7-1B",
+      "name": "MiniCPM-V-4.7-1B",
+      "description": "test fixture",
+      "context_length": 200000,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "MiniCPM-V-4.7-35B-A3B",
+      "name": "MiniCPM-V-4.7-35B-A3B",
+      "description": "test fixture",
+      "context_length": 262144,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    },
+    {
+      "id": "Qwen3.8-27B",
+      "name": "Qwen3.8-27B",
+      "description": "test fixture",
+      "context_length": 262144,
+      "supported_parameters": [
+        "temperature",
+        "max_tokens",
+        "top_p",
+        "stream",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "reasoning_effort"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "GPT"
+      },
+      "object": "model",
+      "owned_by": "amd"
+    }
+  ]
+}

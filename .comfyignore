@@ -1,0 +1,4 @@
+# Development-only files kept in git but left out of the registry archive.
+tests/
+scripts/
+.github/
