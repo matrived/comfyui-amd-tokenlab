@@ -28,7 +28,7 @@ AMD Token Lab is free; each key has a rate limit and a usage-point allowance —
 
 ## Models and reasoning effort
 
-Any Token Lab chat model works. Reasoning effort is adjusted per model: Qwen3.8-27B maps high → medium and max → xhigh; Gemma-4-31B-IT maps max → high; DeepSeek V4.x and MiniCPM take the level you pick. **auto** sends nothing.
+Any Token Lab chat model works. Reasoning effort is adjusted per model: Qwen3.8-27B maps high → medium and max → xhigh; Gemma-4-31B-IT maps max → high; DeepSeek V4.x, Qwen4 and MiniCPM take the level you pick. **auto** sends nothing.
 
 ## API key
 

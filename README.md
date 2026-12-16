@@ -128,6 +128,7 @@ The model lists are loaded from Token Lab (`GET /v1/models`) in the background w
 | DeepSeek-V4.1-Flash | yes | 384,000 | as picked |
 | DeepSeek-V4-Flash | no | 384,000 | as picked |
 | Qwen3.8-27B | yes | 131,072 | high → medium, max → xhigh |
+| Qwen4-35B-A3B | yes | 262,144 | as picked |
 | Gemma-4-31B-IT | yes | 32,768 | max → high |
 | MiniCPM-V-4.7-35B-A3B | yes | 32,768 | as picked |
 | MiniCPM-V-4.7-1B | yes | 32,768 | as picked |

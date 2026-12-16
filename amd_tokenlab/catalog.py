@@ -38,6 +38,8 @@ EFFORT_RULES = {
     # DeepSeek V4.x and MiniCPM accept every level.
     "deepseek": EffortRule(_ALL, {}),
     "minicpm": EffortRule(_ALL, {}),
+    # Qwen4 accepts every level (checked live).
+    "qwen4": EffortRule(_ALL, {}),
     # Qwen3.8 rejects "high" (HTTP 400) and only knows none/low/medium/xhigh.
     "qwen3.8": EffortRule(
         frozenset({"none", "low", "medium", "xhigh"}),
@@ -57,6 +59,8 @@ def effort_family(model_id: str) -> Optional[str]:
         return "deepseek"
     if mid.startswith("qwen3.8"):
         return "qwen3.8"
+    if mid.startswith("qwen4"):
+        return "qwen4"
     if mid.startswith("gemma-4") or mid.startswith("gemma 4"):
         return "gemma"
     if mid.startswith("minicpm"):
@@ -77,6 +81,7 @@ STATIC_MODELS: List[ModelInfo] = [
     ModelInfo("DeepSeek-V4.1-Flash", vision=True, max_output=384_000),
     ModelInfo("DeepSeek-V4-Flash", vision=False, max_output=384_000),
     ModelInfo("Qwen3.8-27B", vision=True, max_output=131_072),
+    ModelInfo("Qwen4-35B-A3B", vision=True, max_output=262_144),
     ModelInfo("Gemma-4-31B-IT", vision=True, max_output=32_768),
     ModelInfo("MiniCPM-V-4.7-35B-A3B", vision=True, max_output=32_768),
     ModelInfo("MiniCPM-V-4.7-1B", vision=True, max_output=32_768),

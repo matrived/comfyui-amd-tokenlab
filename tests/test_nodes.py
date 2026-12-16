@@ -68,7 +68,7 @@ def test_dropdowns_follow_live_list(monkeypatch, live_models_payload):
     monkeypatch.setattr(nodes, "CATALOG", cat)
     models = nodes.TokenLabChat.INPUT_TYPES()["required"]["model"][0]
     assert "Clef" not in models and "d3" not in models and "d3-flash" not in models
-    assert len(models) == 7
+    assert len(models) == 8 and "Qwen4-35B-A3B" in models
 
 
 def test_validate_inputs_accepts_models_outside_the_list():

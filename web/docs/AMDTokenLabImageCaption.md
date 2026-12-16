@@ -30,6 +30,7 @@ AMD Token Lab is free; each key has a rate limit and a usage-point allowance —
 | --- | --- |
 | DeepSeek-V4.1-Flash | 384,000 |
 | Qwen3.8-27B | 131,072 |
+| Qwen4-35B-A3B | 262,144 |
 | Gemma-4-31B-IT | 32,768 |
 | MiniCPM-V-4.7-35B-A3B | 32,768 |
 | MiniCPM-V-4.7-1B | 32,768 |

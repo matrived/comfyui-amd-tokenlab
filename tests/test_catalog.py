@@ -28,6 +28,9 @@ from amd_tokenlab.catalog import ModelCatalog, ModelInfo, clamp_max_tokens, pars
         ("Qwen3.8-27B", "max", "xhigh"),
         ("Qwen3.8-27B", "minimal", "low"),
         ("Qwen3.8-27B", "xhigh", "xhigh"),
+        ("Qwen4-35B-A3B", "high", "high"),
+        ("Qwen4-35B-A3B", "max", "max"),
+        ("Qwen4-35B-A3B", "minimal", "minimal"),
         # Gemma: stay at or below high
         ("Gemma-4-31B-IT", "high", "high"),
         ("Gemma-4-31B-IT", "max", "high"),
@@ -68,6 +71,7 @@ def test_node_choices_are_the_documented_ones():
         ("DeepSeek-V4.1-Flash", 384_000),
         ("DeepSeek-V4-Flash", 384_000),
         ("Qwen3.8-27B", 131_072),
+        ("Qwen4-35B-A3B", 262_144),
         ("Gemma-4-31B-IT", 32_768),
         ("MiniCPM-V-4.7-35B-A3B", 32_768),
         ("MiniCPM-V-4.7-1B", 32_768),
@@ -94,13 +98,14 @@ def test_parse_live_list_drops_routing_ids(live_models_payload):
         "DeepSeek-V4.1-Flash",
         "DeepSeek-V4-Flash",
         "Qwen3.8-27B",
+        "Qwen4-35B-A3B",
         "Gemma-4-31B-IT",
         "MiniCPM-V-4.7-35B-A3B",
         "MiniCPM-V-4.7-1B",
         "MiniCPM5-2B",
     ]
     vision = {m.id for m in models if m.vision}
-    assert vision == {"DeepSeek-V4.1-Flash", "Qwen3.8-27B", "Gemma-4-31B-IT", "MiniCPM-V-4.7-35B-A3B", "MiniCPM-V-4.7-1B"}
+    assert vision == {"DeepSeek-V4.1-Flash", "Qwen3.8-27B", "Qwen4-35B-A3B", "Gemma-4-31B-IT", "MiniCPM-V-4.7-35B-A3B", "MiniCPM-V-4.7-1B"}
 
 
 def test_parse_unknown_model_sorted_after_known_and_flags():
