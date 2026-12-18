@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-amd-tokenlab"
-version = "1.0.2"
-description = "Free LLM and vision-model nodes powered by AMD Token Lab, the AMD AI Developer Program's free, OpenAI-compatible API. Prompt Writer turns a few words into a detailed FLUX, SD3 or SDXL prompt in 19 styles, ready for CLIP Text Encode. Image Caption describes, captions, tags or reverse-prompts single images and batches with vision models. Chat sends any prompt to DeepSeek, Qwen, Gemma or MiniCPM models and returns the answer plus the model's reasoning. Live model list, per-model reasoning effort, no extra Python packages. Get a free key at notebooks.amd.com/tokenlab."
+version = "1.0.3"
+description = "Get a free API key at https://notebooks.amd.com/tokenlab. Free LLM and vision-model nodes powered by AMD Token Lab, the AMD AI Developer Program's free, OpenAI-compatible API. Prompt Writer turns a few words into a detailed FLUX, SD3 or SDXL prompt in 19 styles, ready for CLIP Text Encode. Image Caption describes, captions, tags or reverse-prompts single images and batches with vision models. Chat sends any prompt to DeepSeek, Qwen, Gemma or MiniCPM models and returns the answer plus the model's reasoning. Live model list, per-model reasoning effort, no extra Python packages."
 authors = [{ name = "Maharshi Trivedi" }]
 license = { file = "LICENSE" }
 readme = "README.md"

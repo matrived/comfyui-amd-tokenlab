@@ -4,7 +4,7 @@ Nothing in this package imports ComfyUI modules at import time, so it can be
 unit-tested on its own.
 """
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 DEFAULT_BASE_URL = "https://api.tokenlab.amd.com/v1"
 KEY_PAGE_URL = "https://notebooks.amd.com/tokenlab"

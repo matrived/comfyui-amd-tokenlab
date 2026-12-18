@@ -32,6 +32,7 @@ def test_registry_metadata(pyproject):
     assert project["version"] == __version__
     assert project["license"] == {"file": "LICENSE"}
     assert project["dependencies"] == []
+    assert project["description"].startswith("Get a free API key at https://notebooks.amd.com/tokenlab.")
     assert project["urls"]["Repository"] == "https://github.com/matrived/comfyui-amd-tokenlab"
     comfy = pyproject["tool"]["comfy"]
     assert comfy["PublisherId"] == "matrived"
