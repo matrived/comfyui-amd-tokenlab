@@ -1,3 +1,5 @@
+![AMD Token Lab](assets/banner.png)
+
 # AMD Token Lab nodes for ComfyUI
 
 Chat, prompt-writing and image-captioning nodes for ComfyUI, powered by [AMD Token Lab](https://notebooks.amd.com/tokenlab): a free, OpenAI-compatible API from the AMD AI Developer Program that serves DeepSeek, Qwen, Gemma and MiniCPM models.

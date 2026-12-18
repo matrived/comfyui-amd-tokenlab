@@ -35,8 +35,9 @@ def test_registry_metadata(pyproject):
     assert project["urls"]["Repository"] == "https://github.com/matrived/comfyui-amd-tokenlab"
     comfy = pyproject["tool"]["comfy"]
     assert comfy["PublisherId"] == "matrived"
-    assert comfy["DisplayName"] == "AMD Token Lab"
+    assert comfy["DisplayName"].startswith("AMD Token Lab (")
     assert comfy["Icon"] == "https://raw.githubusercontent.com/matrived/comfyui-amd-tokenlab/main/assets/icon.png"
+    assert comfy["Banner"] == "https://raw.githubusercontent.com/matrived/comfyui-amd-tokenlab/main/assets/banner.png"
 
 
 def test_icon_is_square_and_within_registry_limits():
@@ -44,6 +45,13 @@ def test_icon_is_square_and_within_registry_limits():
 
     with Image.open(os.path.join(ROOT, "assets", "icon.png")) as img:
         assert img.width == img.height <= 400
+
+
+def test_banner_is_21_by_9():
+    from PIL import Image
+
+    with Image.open(os.path.join(ROOT, "assets", "banner.png")) as img:
+        assert img.width * 9 == img.height * 21
 
 
 def test_license_holder():
