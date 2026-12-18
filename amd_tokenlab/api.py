@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import socket
 import time
 import urllib.error
@@ -19,8 +18,6 @@ from . import DEFAULT_BASE_URL, KEY_PAGE_URL, LOG_PREFIX, SOURCE_TAG, USER_AGENT
 
 log = logging.getLogger(__name__)
 
-BASE_URL_ENV = "AMD_TOKENLAB_BASE_URL"
-TIMEOUT_ENV = "AMD_TOKENLAB_TIMEOUT"
 DEFAULT_TIMEOUT = 300.0
 MODELS_TIMEOUT = 5.0
 RETRY_STATUSES = frozenset({429, 502, 503, 504})
@@ -79,19 +76,6 @@ class EmptyResponseError(TokenLabError):
 
 
 # ---------------------------------------------------------------- config ---
-def base_url() -> str:
-    return (os.environ.get(BASE_URL_ENV) or DEFAULT_BASE_URL).strip().rstrip("/")
-
-
-def default_timeout() -> float:
-    raw = os.environ.get(TIMEOUT_ENV, "").strip()
-    try:
-        value = float(raw) if raw else DEFAULT_TIMEOUT
-    except ValueError:
-        value = DEFAULT_TIMEOUT
-    return max(5.0, value)
-
-
 def build_headers(api_key: str, stream: bool = False, has_body: bool = True) -> Dict[str, str]:
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -233,8 +217,8 @@ class TokenLabClient:
         if not api_key:
             raise MissingKeyError("No AMD Token Lab API key was provided.")
         self._key = api_key
-        self.base_url = (base or base_url()).rstrip("/")
-        self.timeout = timeout if timeout is not None else default_timeout()
+        self.base_url = (base or DEFAULT_BASE_URL).rstrip("/")
+        self.timeout = timeout if timeout is not None else DEFAULT_TIMEOUT
         self._open = opener or urllib.request.urlopen
         self._sleep = sleep
         self.max_retries = max_retries
@@ -284,8 +268,8 @@ class TokenLabClient:
                 if _is_timeout(exc):
                     raise TokenLabTimeout(
                         f"No response from AMD Token Lab within {timeout:.0f} s"
-                        f"{f' (model {model})' if model else ''}. Try again, lower max_tokens or the "
-                        f"reasoning effort, or set {TIMEOUT_ENV} to allow more seconds."
+                        f"{f' (model {model})' if model else ''}. Try again, or lower max_tokens or the "
+                        "reasoning effort."
                     ) from None
                 reason = getattr(exc, "reason", exc)
                 raise NetworkError(
@@ -428,7 +412,7 @@ def _read_stream(resp: Any, check_interrupt, model: Optional[str], timeout: floa
         if _is_timeout(exc):
             raise TokenLabTimeout(
                 f"AMD Token Lab stopped sending data for {timeout:.0f} s"
-                f"{f' (model {model})' if model else ''}. Try again or set {TIMEOUT_ENV} higher."
+                f"{f' (model {model})' if model else ''}. Try again, or lower max_tokens or the reasoning effort."
             ) from None
         raise NetworkError(f"The connection to AMD Token Lab broke while reading the answer: {exc}") from None
     return ChatResult("".join(text), "".join(reasoning), finish_reason, model_name, usage)

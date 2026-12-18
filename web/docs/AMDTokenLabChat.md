@@ -42,7 +42,8 @@ The live list from Token Lab may contain newer models.
 
 | Model | What is sent |
 | --- | --- |
-| DeepSeek V4.x, Qwen4, MiniCPM | the level you pick |
+| DeepSeek V4.x, MiniCPM | the level you pick |
+| Qwen4-35B-A3B | none, low and high as picked; **medium → low**, **max → xhigh** |
 | Qwen3.8-27B | none, low and medium as picked; **high → medium**, **max → xhigh** |
 | Gemma-4-31B-IT | none, low, medium and high as picked; **max → high** |
 

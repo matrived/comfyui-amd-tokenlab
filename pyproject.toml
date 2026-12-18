@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-amd-tokenlab"
-version = "1.0.0"
+version = "1.0.1"
 description = "Chat, prompt-writing and image-captioning nodes for the free AMD Token Lab API (DeepSeek, Qwen, Gemma, MiniCPM). Turns short ideas into detailed image prompts and describes images with vision models."
 authors = [{ name = "Maharshi Trivedi" }]
 license = { file = "LICENSE" }

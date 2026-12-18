@@ -128,7 +128,7 @@ The model lists are loaded from Token Lab (`GET /v1/models`) in the background w
 | DeepSeek-V4.1-Flash | yes | 384,000 | as picked |
 | DeepSeek-V4-Flash | no | 384,000 | as picked |
 | Qwen3.8-27B | yes | 131,072 | high → medium, max → xhigh |
-| Qwen4-35B-A3B | yes | 262,144 | as picked |
+| Qwen4-35B-A3B | yes | 262,144 | medium → low, max → xhigh |
 | Gemma-4-31B-IT | yes | 32,768 | max → high |
 | MiniCPM-V-4.7-35B-A3B | yes | 32,768 | as picked |
 | MiniCPM-V-4.7-1B | yes | 32,768 | as picked |
@@ -152,18 +152,10 @@ Open them from the **Templates** panel (left sidebar, or *Workflow → Browse Te
 | not accepting more requests from this key (HTTP 429) | The node already retried once. Wait a little and queue again; see the allowance note above. |
 | temporarily unavailable (HTTP 502/503/504) | Retried once already; try again shortly or pick another model. |
 | used all N output tokens before writing an answer | The model spent the budget on reasoning: raise `max_tokens` or lower `reasoning_effort`. |
-| No response within N s | Try again; for very long answers set `AMD_TOKENLAB_TIMEOUT` (seconds, default 300). |
+| No response within N s | Try again, or lower `max_tokens` or `reasoning_effort` (the node waits up to 300 s for data). |
 | Could not connect | Check the network. Behind a proxy, set `HTTPS_PROXY` before starting ComfyUI. |
 
 Press **Cancel** in ComfyUI to stop a running request.
-
-### Advanced settings (environment variables)
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `AMD_TOKENLAB_API_KEY` | – | API key. |
-| `AMD_TOKENLAB_TIMEOUT` | 300 | Seconds to wait for data from the API before giving up. |
-| `AMD_TOKENLAB_BASE_URL` | `https://api.tokenlab.amd.com/v1` | API endpoint (for testing). |
 
 ## Privacy
 

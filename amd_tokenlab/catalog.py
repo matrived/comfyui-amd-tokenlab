@@ -38,8 +38,11 @@ EFFORT_RULES = {
     # DeepSeek V4.x and MiniCPM accept every level.
     "deepseek": EffortRule(_ALL, {}),
     "minicpm": EffortRule(_ALL, {}),
-    # Qwen4 accepts every level (checked live).
-    "qwen4": EffortRule(_ALL, {}),
+    # Qwen4's thinking control has four levels: none (off), low, high and xhigh.
+    "qwen4": EffortRule(
+        frozenset({"none", "low", "high", "xhigh"}),
+        {"minimal": "low", "medium": "low", "max": "xhigh"},
+    ),
     # Qwen3.8 rejects "high" (HTTP 400) and only knows none/low/medium/xhigh.
     "qwen3.8": EffortRule(
         frozenset({"none", "low", "medium", "xhigh"}),

@@ -18,7 +18,7 @@ FAKE_KEY = "tl-test-key-0123456789"
 @pytest.fixture(autouse=True)
 def comfy_user_dir(monkeypatch, tmp_path):
     """No real key, no real network; a fake ComfyUI `folder_paths` with an empty user directory."""
-    for var in ("AMD_TOKENLAB_API_KEY", "AMD_TOKENLAB_BASE_URL", "AMD_TOKENLAB_TIMEOUT"):
+    for var in ("AMD_TOKENLAB_API_KEY",):
         monkeypatch.delenv(var, raising=False)
 
     def _blocked(*args, **kwargs):

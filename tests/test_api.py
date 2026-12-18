@@ -63,20 +63,21 @@ def test_payload_omits_unset_fields():
     assert set(body) == {"model", "messages", "stream"}
 
 
-def test_base_url_override(monkeypatch):
-    monkeypatch.setenv("AMD_TOKENLAB_BASE_URL", "http://127.0.0.1:9999/v1/")
+def test_default_endpoint_and_headers():
     opener = FakeOpener(FakeResponse(json.dumps({"data": []})))
     api.TokenLabClient(FAKE_KEY, opener=opener).list_models()
-    assert opener.requests[0]["url"] == "http://127.0.0.1:9999/v1/models"
+    assert opener.requests[0]["url"] == "https://api.tokenlab.amd.com/v1/models"
     assert opener.requests[0]["method"] == "GET"
     assert opener.requests[0]["headers"]["x-source"] == "comfyui"
 
 
-def test_timeout_env(monkeypatch):
-    monkeypatch.setenv("AMD_TOKENLAB_TIMEOUT", "42")
-    assert api.default_timeout() == 42.0
-    monkeypatch.setenv("AMD_TOKENLAB_TIMEOUT", "nope")
-    assert api.default_timeout() == api.DEFAULT_TIMEOUT
+def test_base_and_timeout_arguments():
+    opener = FakeOpener(FakeResponse(json.dumps({"data": []})))
+    c = api.TokenLabClient(FAKE_KEY, base="http://127.0.0.1:9999/v1/", timeout=42, opener=opener)
+    assert c.timeout == 42
+    c.list_models()
+    assert opener.requests[0]["url"] == "http://127.0.0.1:9999/v1/models"
+    assert api.TokenLabClient(FAKE_KEY, opener=opener).timeout == api.DEFAULT_TIMEOUT
 
 
 def test_list_models_uses_short_timeout():
